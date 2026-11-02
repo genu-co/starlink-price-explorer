@@ -1,5 +1,7 @@
 # Starlink Bolivie vs FTTH Camtel : stratégie 100 Go / illimité
 
+> **Mise à jour du 2 novembre 2026** (catalogue téléchargé ce jour, 1 EUR = 655,957 XAF = 13,5185 BOB). Les prix locaux n'ont pas bougé depuis juillet, mais le boliviano a baissé : **Bolivie 100 Go = 20 137 XAF** (1re), **Bolivie Illimité = 53 375 XAF** (4e, et non plus 7e). Top 5 Illimité : Chili 51 558, Philippines 52 599, Indonésie 53 160, Bolivie 53 375, Argentine 53 524. Top 5 limité : Bolivie 20 137, Argentine 24 086, Japon 24 253, Roumanie 25 170, Bhoutan 25 998. Les chiffres plus bas (taux du 20 octobre, Illimité Bolivie 55 048 XAF) sont donc légèrement surestimés ; les conclusions restent valables (Camtel Blue Max L à 50 000 XAF reste sous l'Illimité Starlink). Classement à jour chaque jour : `~/.local/share/starlink-watch/report.md` (veille `scripts/promo_watch.py`). Promotions et coupons : voir `PROMOTIONS_ROAM.md`.
+
 Copie hors ligne du document Claude Docs (révision 21 du 19 octobre 2026). Prix et taux mis à jour le 20 octobre 2026.
 
 **Taux utilisés** (open.er-api.com, 20 octobre 2026) : 1 EUR = 655,957 XAF = 13,1076 BOB, donc 1 BOB ≈ 50,05 XAF (contre ≈ 48,2 dans le CSV du 16 août). Les prix locaux du catalogue Starlink n'ont pas changé : 415 Bs pour 100 Go, 1 100 Bs pour l'Illimité. Seule la conversion en XAF a monté, d'environ 3,8 %.
