@@ -29,7 +29,8 @@ Projet Google Cloud `starlink-price-tracker` (propriétaire naeljodi@gmail.com, 
 2. **Gmail multi-boîtes** : obtenir l'adresse du compte bolivien, l'ajouter en utilisateur test du projet, adapter `gmail_watch.py` pour plusieurs jetons, puis `--auth` (fait par l'utilisateur) et `--backfill`.
 3. **Installer le timer `gmail-watch`** (8 h 05) quand l'utilisateur dit oui.
 4. **Comptes par pays** : l'utilisateur les crée lui-même à la main (`abrico.shal+chile`, `+philippines`, `+indonesia`, `+argentina`, `+japan`, `+romania`, `+malaysia`, `+italy`, par priorité). Ton rôle : suivre leurs e-mails et coupons. Réserve à lui rappeler : les coupons semblent liés à une ligne de service active, un compte vide reçoit peut-être seulement la publicité.
-5. Question ouverte à l'utilisateur : mettre en pause les mises à jour automatiques `apt` (~3 Go/semaine).
+5. **Vérifier la remise de parrainage** (compte Italie : 45 € chacun, crédit de service, 0 filleul ; détails dans `PROMOTIONS_ROAM.md`). Lire les conditions officielles (lien « Learn more here » de la page Referrals) et répondre : ce qu'est un parrainage « éligible » (Roam compris ? nouveau kit obligatoire ?) ; si le parrain et le filleul doivent être dans le même pays ou la même devise (lien italien en € vers un compte bolivien en BOB ?) ; quand le crédit tombe (2e facture ?) ; s'il existe un plafond par an ; si le montant varie selon le pays (comparer avec le compte bolivien). Idée à évaluer : parrainages croisés entre les comptes de l'utilisateur et ceux de ses proches — vérifier d'abord que les conditions l'autorisent.
+6. Question ouverte à l'utilisateur : mettre en pause les mises à jour automatiques `apt` (~3 Go/semaine).
 
 ## Garde-fous (décidés avec l'utilisateur)
 

@@ -16,7 +16,7 @@ ne peut pas le voir. Seuls le compte (onglet Facturation → Coupons) ou une com
 Starlink le révèlent.
 
 Autres constats sur ce compte :
-- parrainage affiché : 45 € pour chacun (parrain et filleul) ;
+- parrainage (page Referrals, 3 nov. 2026) : **45 € pour chacun, parrain et filleul, par parrainage éligible**, versés en espèces ou en crédit de service au choix ; réglage actuel « Service credit », déduit automatiquement de la facture mensuelle ; 0 personne parrainée, 0 € gagné. À 89 €/mois, un parrainage ≈ un demi-mois d'Illimité offert à chacun ;
 - dépassement de données affiché : 1,91 €/Go (non appliqué en Illimité) ;
 - consommation du cycle 20 oct. → 19 nov. : 1,6 To.
 
