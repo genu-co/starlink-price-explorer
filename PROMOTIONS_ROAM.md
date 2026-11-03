@@ -27,3 +27,11 @@ Autres constats sur ce compte :
 - août 2025 : Albanie −27 %, Macédoine du Nord −24 %, Bulgarie −24 % ; essais 7 jours Roam Illimité au Chili (1 000 CLP) et au Japon (100 JPY)
 - 4 → 17 mars 2026 : prix affichés **hors taxe** (pas une promotion)
 - juin 2025 : hausse zone euro de l'Illimité 72 € → 89 €
+
+## Parrainage : règles (recherche web du 3 nov. 2026, sources secondaires en partie)
+
+- Le filleul doit n'avoir **jamais été client Starlink** : impossible de parrainer après coup un compte déjà actif, ni ses propres comptes existants.
+- Crédit versé environ 60 jours après l'activation du filleul (sources secondaires) ; crédit de service par défaut, espèces sur option.
+- Kit acheté chez un revendeur : non éligible. Forfaits couverts : Résidentiel et Roam.
+- L'abus (diffusion massive, usage commercial) peut entraîner la suspension du compte.
+- Sources : support Starlink (article eee7e99e-a736-f16e-9506-c446dd70fb16), dishytech.com, basenor.com, teslanorth.com.
