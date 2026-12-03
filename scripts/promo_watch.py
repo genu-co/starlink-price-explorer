@@ -13,6 +13,7 @@ Usage :
 Fichiers :
   ~/.config/starlink-watch/telegram.env   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
   ~/.local/share/starlink-watch/          history.jsonl, state.json, report.md
+  (ou variables TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID et STARLINK_WATCH_DATA, utilisées par GitHub Actions)
 """
 import argparse
 import datetime as dt
@@ -32,7 +33,7 @@ RATES_URL = "https://open.er-api.com/v6/latest/XAF"
 AVAIL_URL = "https://starlink.com/api/webagg/v1/public/marketing/availability?invitationTypeCode=8&isoCountryCode={}"
 AVAIL_PAUSE = 0.5    # secondes entre deux pays (≈ 75 s pour 146 pays)
 TOP_N = 5
-DATA = os.path.expanduser("~/.local/share/starlink-watch")
+DATA = os.environ.get("STARLINK_WATCH_DATA") or os.path.expanduser("~/.local/share/starlink-watch")
 ENV = os.path.expanduser("~/.config/starlink-watch/telegram.env")
 HISTORY = os.path.join(DATA, "history.jsonl")
 STATE = os.path.join(DATA, "state.json")
@@ -291,8 +292,8 @@ def build_report(groups, notes, moved, today):
 
 
 def telegram_send(text):
-    env = {}
-    with open(ENV, encoding="utf-8") as f:
+    env = {k: os.environ[k] for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if os.environ.get(k)}
+    with open(ENV if len(env) < 2 else os.devnull, encoding="utf-8") as f:  # GitHub Actions : secrets en variables
         for l in f:
             if "=" in l and not l.startswith("#"):
                 k, v = l.strip().split("=", 1)
