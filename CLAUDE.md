@@ -30,4 +30,4 @@ Pour le contexte personnel de l'utilisateur (son propre kit Starlink, sa situati
 ## Workflow
 
 - **Commiter au fur et à mesure** (demande explicite de l'utilisateur) : un commit par étape cohérente, sans attendre la fin de la tâche. Jamais de ligne d'attribution Claude.
-- Veille des prix Roam : `scripts/promo_watch.py` (timer systemd utilisateur `starlink-watch.timer`, 8 h, copies des unités dans `scripts/systemd/`). Données locales dans `~/.local/share/starlink-watch/`, alertes Telegram via `~/.config/starlink-watch/telegram.env`.
+- Veille des prix Roam : `scripts/promo_watch.py` (catalogue + API publique `marketing/availability` par pays, seule source des promos d'abonnement ; alerte quand une promo d'abonnement Roam apparaît ou finit) (timer systemd utilisateur `starlink-watch.timer`, 8 h, copies des unités dans `scripts/systemd/`). Données locales dans `~/.local/share/starlink-watch/`, alertes Telegram via `~/.config/starlink-watch/telegram.env`.

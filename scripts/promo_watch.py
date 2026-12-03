@@ -27,6 +27,10 @@ import urllib.request
 
 CATALOG_URL = "https://starlink.com/public-files/landing-prices.json"
 RATES_URL = "https://open.er-api.com/v6/latest/XAF"
+# Prix réels (promo comprise) que la page d'accueil affiche pays par pays ; invitationTypeCode 8 = Roam.
+# Les remises ciblées (ex. −50 % Japon/Corée, déc. 2026) n'apparaissent QUE là, pas dans le catalogue.
+AVAIL_URL = "https://starlink.com/api/webagg/v1/public/marketing/availability?invitationTypeCode=8&isoCountryCode={}"
+AVAIL_PAUSE = 0.5    # secondes entre deux pays (≈ 75 s pour 146 pays)
 TOP_N = 5
 DATA = os.path.expanduser("~/.local/share/starlink-watch")
 ENV = os.path.expanduser("~/.config/starlink-watch/telegram.env")
@@ -91,6 +95,67 @@ def plans_from_catalog(catalog):
                 if key not in out or price < out[key][0]:
                     out[key] = [price, c["currencyCode"]]
     return out
+
+
+def roam_countries(catalog):
+    return sorted({c["regionCode"] for g in catalog if str(g.get("invitationType")) == "8" for c in g["countries"]})
+
+
+def fetch_promos(codes, rates, pause=AVAIL_PAUSE):
+    """Interroge l'API publique de disponibilité de chaque pays Roam.
+
+    Renvoie (subs, kits, failed) : forfaits et kits dont adjustedPrice < prix normal."""
+    import time
+    subs, kits, failed = [], [], []
+    for cc in codes:
+        try:
+            d = json.loads(http_get(AVAIL_URL.format(cc)))
+        except Exception:
+            failed.append(cc)
+            continue
+        finally:
+            time.sleep(pause)
+        for kind, items, out in (("sub", d.get("subscriptions"), subs), ("kit", d.get("kits"), kits)):
+            for it in items or []:
+                full = it.get("customerFacingPrice") or it.get("price")
+                adj = it.get("adjustedPrice")
+                if adj is None or not full or adj >= full:
+                    continue
+                cur = it.get("isoCurrencyCode") or "USD"
+                out.append({
+                    "country": cc,
+                    "name": clean(it.get("englishDescription") or it.get("name") or it.get("description") or "?"),
+                    "price": adj, "full": full, "currency": cur,
+                    "xaf": to_xaf(adj, cur, rates),
+                    "end": (it.get("promoEndDate") or "")[:10],
+                    "months": it.get("durationInMonths"),
+                    "ref": it.get("promotionReferenceId"),
+                })
+    key = lambda r: r["xaf"] if r["xaf"] is not None else 1e18
+    return sorted(subs, key=key), sorted(kits, key=key), failed
+
+
+def promo_key(p):
+    return f"{p['country']}|{p['name']}|{p['price']}"
+
+
+def fmt_promos(subs, kits, failed, new_keys=()):
+    lines = ["## Forfaits Roam en promo (API de disponibilité)"]
+    if not subs:
+        lines.append("aucun")
+    for p in subs:
+        pct = round(100 * (1 - p["price"] / p["full"]))
+        dur = f", {p['months']} mois" if p["months"] else ""
+        mark = "🆕 " if promo_key(p) in new_keys else ""
+        xaf = fp(round(p["xaf"])) if p["xaf"] is not None else "?"
+        lines.append(f"- {mark}{p['country']} {p['name']} : {xaf} XAF ({fp(p['price'])} {p['currency']}, −{pct} %"
+                     f", fin {p['end'] or '?'}{dur})")
+    if kits:
+        lines.append(f"Kits en promo : {len(kits)} offres ; les moins chères : " + ", ".join(
+            f"{k['country']} {fp(round(k['xaf'])) if k['xaf'] is not None else '?'} XAF" for k in kits[:5]))
+    if failed:
+        lines.append(f"(pays non lus : {', '.join(failed)})")
+    return "\n".join(lines)
 
 
 def load_history():
@@ -284,7 +349,8 @@ def run():
 
     os.makedirs(DATA, exist_ok=True)
     today = dt.date.today().isoformat()
-    plans = plans_from_catalog(json.loads(http_get(CATALOG_URL)))
+    catalog = json.loads(http_get(CATALOG_URL))
+    plans = plans_from_catalog(catalog)
     try:
         rates = json.loads(http_get(RATES_URL))["rates"]
     except Exception:
@@ -302,7 +368,21 @@ def run():
     moved = [g for g in tops if not first and tops[g] != state["tops"].get(g)]
     notes = surprises(prev_plans, plans, rates) if prev_plans else []
 
+    try:
+        subs, kits, failed = fetch_promos(roam_countries(catalog), rates)
+    except Exception as e:
+        subs, kits, failed = None, [], [f"API indisponible ({type(e).__name__})"]
+    promo_keys = sorted(promo_key(p) for p in subs or [])
+    old_keys = set(state.get("promos", []))
+    new_promos = [k for k in promo_keys if k not in old_keys] if "promos" in state else []
+    ended_promos = [k for k in old_keys if k not in promo_keys] if subs is not None else []
+    if ended_promos:
+        notes.append("Promo d'abonnement terminée : " + ", ".join(sorted(ended_promos)))
+    if new_promos:
+        notes.append("Nouvelle promo d'abonnement Roam : " + ", ".join(new_promos))
+
     report = build_report(groups, notes, bool(moved), today)
+    report += "\n\n" + fmt_promos(subs or [], kits, failed, set(new_promos)) + "\n"
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write(report)
 
@@ -323,7 +403,8 @@ def run():
     if delivered:  # si l'envoi échoue, on garde l'ancien état pour réessayer demain
         history.append({"date": today, "source": "live", "plans": plans})
         save_history(history)
-        state = {"tops": tops, "rates": rates, "date": today}
+        state = {"tops": tops, "rates": rates, "date": today,
+                 "promos": promo_keys if subs is not None else state.get("promos", [])}
         json.dump(state, open(STATE, "w"))
     print("ok" if delivered else "alerte non envoyée, état conservé")
 
