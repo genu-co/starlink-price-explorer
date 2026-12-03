@@ -50,3 +50,13 @@ Offres Roam (textes anglais par défaut, la traduction locale peut différer) :
 - Kit Mini moins cher : US 99 $ (249) ; BR 299 R$ ; AR 175 900 ARS ; MX 2 399 MXN ; CO 369 900 COP ; CL 69 990 CLP ; PE 279 PEN ; VN 4 327 650 ₫ (−50 %).
 - CA : Mini sans frais de matériel ; ID : remises matériel « dans certaines zones ».
 Les bandeaux Résidentiel −30/−50 % (US, AU, CA, GB, DE, FR, IT, ES, NO, PL, NZ, GR, CL, ID) ont pris fin le 30 nov.
+
+### Prix promo réels par pays (API publique `GET /api/webagg/v1/public/marketing/availability?invitationTypeCode=8&isoCountryCode=XX`, 146 pays Roam, 3 déc. 2026)
+
+Champs utiles : `customerFacingPrice` (prix normal), `adjustedPrice` (prix promo), `promoEndDate`, `durationInMonths`, `promotionReferenceId`. Taux : open.er-api.com du 3 déc.
+**Forfaits Roam en promo : uniquement JP et KR** (PROMO-DF-2637-67651-45, −50 %, souscription avant le 31 déc., `durationInMonths` = null → durée de la remise inconnue) :
+- JP Roam 100GB 3 460 JPY ≈ 13 000 XAF ; JP Roam Unlimited 7 800 JPY ≈ **29 300 XAF**
+- KR Roam 100GB 38 500 KRW ≈ 17 500 XAF ; KR Roam Unlimited 76 500 KRW ≈ 34 800 XAF
+- Unlimited JP/KR : « International travel 160+ countries (30 Days) » ; le 100GB est national.
+Hors promo, Unlimited le moins cher : CL ≈ 51 100, AR ≈ 52 300, BG ≈ 56 400 XAF ; 100GB : BO ≈ 22 300, AR ≈ 23 600 XAF.
+Kits en promo : ~140 offres (−15 à −60 %), fin 01/01/2027 en général ; Mini le moins cher BR 299 BRL ≈ 32 300 XAF, CL ≈ 37 000, PY/DO/UY/EC/PA/HN/PE/CR ≈ 40–43 000 XAF.
