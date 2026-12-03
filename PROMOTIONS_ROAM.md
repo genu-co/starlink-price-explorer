@@ -35,3 +35,18 @@ Autres constats sur ce compte :
 - Kit acheté chez un revendeur : non éligible. Forfaits couverts : Résidentiel et Roam.
 - L'abus (diffusion massive, usage commercial) peut entraîner la suspension du compte.
 - Sources : support Starlink (article eee7e99e-a736-f16e-9506-c446dd70fb16), dishytech.com, basenor.com, teslanorth.com.
+
+## Offre des fêtes 2026 (relevé du 3 déc. 2026, bundle public `PersonalLanding-DM7ae-oz.js`)
+
+Source : le bandeau promo de la page d'accueil est **codé en dur dans le JS public** (tables `Or` = Résidentiel, `kr` = Roam), pas dans `landing-prices.json` (inchangé depuis le 20 oct.).
+Affichage si : pays dans la liste ET date ≤ fin de l'offre ET drapeau de test « Landing Promo Banner » ≠ Hidden (peut masquer le bandeau à certains visiteurs).
+Fin par défaut : 30 nov. 2026 ; **prolongée au 31 déc. 2026** pour :
+- Résidentiel : VN, BR, AR, MX, CO, PE, KR, JP
+- Roam : US, CA, VN, PH, BR, AR, AU, MX, GB, DE, CO, CL, FR, ID, IT, ES, PE, NO, PL, NZ, GR, KR, JP
+
+Offres Roam (textes anglais par défaut, la traduction locale peut différer) :
+- **KR, JP : −50 % matériel ET forfaits (maison et voyage), jusqu'au 31 déc.** — seule remise sur l'abonnement Roam lui-même.
+- Kit Mini à −30 % : DE, FR, IT, ES, GR 139,30 € (au lieu de 199) ; GB 125,30 £ ; NO 1 665,30 kr ; PL 608,30 zł ; AU 202,30 A$ ; NZ 244,30 NZ$ ; PH 8 750 ₱.
+- Kit Mini moins cher : US 99 $ (249) ; BR 299 R$ ; AR 175 900 ARS ; MX 2 399 MXN ; CO 369 900 COP ; CL 69 990 CLP ; PE 279 PEN ; VN 4 327 650 ₫ (−50 %).
+- CA : Mini sans frais de matériel ; ID : remises matériel « dans certaines zones ».
+Les bandeaux Résidentiel −30/−50 % (US, AU, CA, GB, DE, FR, IT, ES, NO, PL, NZ, GR, CL, ID) ont pris fin le 30 nov.
